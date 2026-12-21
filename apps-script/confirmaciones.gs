@@ -14,6 +14,8 @@ function doPost(e) {
 }
 
 function preparar_(libro) {
+  // shortcut: si las dos primeras confirmaciones llegan al mismo segundo, la segunda falla al crear la pestaña;
+  // por eso el README pide mandar una de prueba al instalar. Si algún día pasa, usar LockService.
   const hoja = libro.insertSheet('Confirmaciones', 0);
   hoja.appendRow(['Fecha', 'Nombre', '¿Viene?', 'Personas', 'Link de', 'Lugares', 'Mensaje']);
   hoja.setFrozenRows(1);

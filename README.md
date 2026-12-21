@@ -68,9 +68,16 @@ Además del WhatsApp, cada confirmación se guarda en una hoja de Google que el 
 2. Abre Extensiones > Apps Script, borra lo que trae, pega el contenido de `apps-script/confirmaciones.gs` y guarda.
 3. Implementar > Nueva implementación > tipo "Aplicación web". Ejecutar como: tú. Acceso: cualquier persona. Autoriza con tu cuenta (Google avisa que la app no está verificada porque es tuya: Configuración avanzada > Ir al proyecto).
 4. Copia la URL que termina en `/exec` y ponla en la invitación: `<body ... data-sheets="https://script.google.com/macros/s/.../exec">`.
-5. Comparte la hoja con el cliente como lector. Con la primera confirmación aparecen dos pestañas: "Confirmaciones" (una fila por respuesta) y "Resumen" (cuántos dijeron que sí y cuántas personas vienen).
+5. Manda tú una confirmación de prueba desde la invitación. Con ella se crean dos pestañas: "Confirmaciones" (una fila por respuesta) y "Resumen" (cuántos dijeron que sí y cuántas personas vienen). Borra la fila de prueba y la pestaña vacía "Hoja 1".
+6. Comparte la hoja con el cliente como lector y guarda la URL `/exec` junto con los datos del cliente: cada evento tiene la suya.
 
-Antes de cobrar el primer Premium, haz esto una vez con una hoja de prueba: pon su URL en un demo, confirma tú con "sí" y con "no" desde el celular, y revisa que lleguen las dos filas y que el Resumen dé bien las cuentas.
+**Probado el 21 de diciembre de 2026** con una hoja real, desde la invitación publicada en GitHub Pages: llegaron las dos confirmaciones (una "sí" con 3 personas y una "no"), un mensaje `=1+1` se guardó como texto y no como fórmula, y el Resumen dio 2 respuestas, 1 sí, 3 personas y 1 no.
+
+Si las confirmaciones no llegan:
+
+- En Apps Script abre "Ejecuciones" (barra izquierda): ahí sale cada vez que corrió `doPost` y el error si falló.
+- Revisa que la implementación tenga acceso "Cualquier persona". Con acceso solo para tu cuenta, los invitados no pueden guardar nada.
+- Si cambias el código, no basta con guardar: Implementar > Gestionar implementaciones > editar (lápiz) > Versión: Nueva versión. Así la URL `/exec` sigue igual y corre el código nuevo.
 
 Si alguien confirma dos veces quedan dos filas: borra la repetida. La hoja tiene nombres de invitados, compártela solo con el cliente.
 
