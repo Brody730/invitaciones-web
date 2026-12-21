@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mariana y Diego se casan</title>
+<meta name="description" content="Sábado 24 de abril de 2027 en Mérida, Yucatán. Abre tu invitación y confirma tu asistencia.">
+<meta property="og:title" content="Mariana y Diego se casan">
+<meta property="og:description" content="Sábado 24 de abril de 2027 en Mérida, Yucatán. Abre tu invitación y confirma tu asistencia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#34412B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<style>
+  :root {
+    --bg: #EDEFE4; --ink: #253022; --muted: #5F6B57; --accent: #34412B; --on-accent: #F3F1E7;
+    --linea: rgba(37, 48, 34, .2); --laton: #A9844C;
+    --f-display: "Bodoni Moda", serif; --f-body: "Jost", sans-serif;
+    --h2: 2.5rem; --cuenta: 3.25rem; --r-btn: 0; --r-campo: 0;
+  }
+  body { font-weight: 300; }
+  h2 { font-style: italic; }
+  /* Secciones alineadas a la izquierda, como página de revista; la portada queda centrada */
+  main > section { text-align: left; }
+  main > section .botones, main > section .cuenta, main > section .muestras { justify-content: flex-start; }
+
+  .portada, .hero { background: #34412B; color: #F3F1E7; }
+  .portada .monograma { font: italic 400 4.5rem/1 var(--f-display); color: var(--laton); }
+  .portada p { font-size: 1.15rem; letter-spacing: .02em; }
+  .portada .btn { border-color: var(--laton); background: var(--laton); color: #1F271B; }
+
+  .rama { width: min(62vw, 16rem); aspect-ratio: 5 / 3; color: var(--laton); }
+  .hero .rama:last-child { transform: scale(-1, -1); margin-top: 2.5rem; }
+  .hero .rama:first-child { margin-bottom: 2rem; }
+  .hero .nombres { position: relative; isolation: isolate; margin: .75rem 0; font: 400 clamp(3.4rem, 16vw, 6.5rem)/1 var(--f-display); }
+  .hero .nombres span { display: block; }
+  .hero .nombres .y {
+    position: absolute; inset: 0; z-index: -1; display: grid; place-items: center;
+    font-size: 3.2em; line-height: 1; font-style: italic; translate: -.25em -.15em; color: var(--laton); opacity: .55;
+  }
+  .hero .cuando { margin-top: 1.25rem; font-size: 1.1rem; letter-spacing: .03em; }
+
+  .historia p:first-of-type::first-letter { float: left; margin: .1em .12em 0 0; font: 400 4.2em/.8 var(--f-display); color: var(--laton); }
+  .itinerario time { font-family: var(--f-display); font-style: italic; color: var(--laton); }
+  .pase { background: var(--accent); color: var(--on-accent); border: 0; text-align: center; }
+  .pase [data-invitado] { display: block; font: italic 400 2rem/1.2 var(--f-display); margin-bottom: .5rem; }
+  footer .rama { margin: 0 auto 1.5rem; }
+  footer .firma { font: italic 400 2.5rem/1.2 var(--f-display); }
+</style>
+</head>
+<body data-evento="la boda de Mariana y Diego" data-fecha="2027-04-24T17:00:00-06:00" data-duracion="8"
+      data-lugar="Hacienda Xcanatún, Mérida, Yucatán" data-whatsapp="520000000000" data-pases="2">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="rama" viewBox="0 0 200 120">
+    <path d="M5 110C50 90 110 60 195 15" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    <g fill="currentColor">
+      <path d="M0 0C6-6 16-6 24 0 16 6 6 6 0 0Z" transform="translate(26 100) rotate(-70)"/>
+      <path d="M0 0C6-6 16-6 24 0 16 6 6 6 0 0Z" transform="translate(50 89) rotate(12)"/>
+      <path d="M0 0C6-6 16-6 24 0 16 6 6 6 0 0Z" transform="translate(76 76) rotate(-75)"/>
+      <path d="M0 0C6-6 16-6 24 0 16 6 6 6 0 0Z" transform="translate(104 62) rotate(8)"/>
+      <path d="M0 0C6-6 16-6 24 0 16 6 6 6 0 0Z" transform="translate(136 46) rotate(-80)"/>
+      <path d="M0 0C6-6 16-6 24 0 16 6 6 6 0 0Z" transform="translate(170 28) rotate(-2)"/>
+      <path d="M0 0C6-6 16-6 24 0 16 6 6 6 0 0Z" transform="translate(192 16) rotate(-35)"/>
+      <circle cx="64" cy="94" r="4.5"/>
+      <circle cx="120" cy="66" r="4"/>
+      <circle cx="152" cy="47" r="3.5"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="portada">
+  <p class="monograma" aria-hidden="true">M&amp;D</p>
+  <p>Mariana y Diego se casan</p>
+  <button class="btn" data-abrir>Abrir invitación</button>
+</div>
+
+<!-- Pon aquí su canción como musica.mp3; si no existe, el botón no aparece -->
+<audio id="musica" src="musica.mp3" loop preload="metadata"></audio>
+<button class="musica" data-musica aria-label="Música" aria-pressed="false">♪</button>
+
+<main>
+  <header class="hero">
+    <svg class="rama entra" aria-hidden="true"><use href="#rama"/></svg>
+    <p class="entra" style="--i:1">Nos casamos</p>
+    <h1 class="nombres entra" style="--i:2"><span>Mariana</span><span class="y">&amp;</span><span>Diego</span></h1>
+    <p class="cuando entra" style="--i:3">Sábado 24 de abril de 2027<br>Mérida, Yucatán</p>
+    <svg class="rama entra" style="--i:4" aria-hidden="true"><use href="#rama"/></svg>
+  </header>
+
+  <section class="historia">
+    <h2>Nuestra historia</h2>
+    <p>Nos conocimos en la fila de una tortillería que no avanzaba. Ocho años, dos mudanzas y un perro después, decidimos que el resto de las filas las queremos hacer juntos.</p>
+    <p>Nos encantaría que estuvieras ahí el día que lo hagamos oficial.</p>
+  </section>
+
+  <section>
+    <h2>Con la bendición de</h2>
+    <dl class="personas">
+      <dt>Padres de la novia</dt>
+      <dd>Elena Vargas y Jorge Castillo</dd>
+      <dt>Padres del novio</dt>
+      <dd>Patricia Herrera y Luis Domínguez</dd>
+      <dt>Padrinos de velación</dt>
+      <dd>Gabriela y Roberto Núñez</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Faltan</h2>
+    <div class="cuenta" data-cuenta>
+      <div><b data-d>00</b><span>días</span></div>
+      <div><b data-h>00</b><span>horas</span></div>
+      <div><b data-m>00</b><span>min</span></div>
+      <div><b data-s>00</b><span>seg</span></div>
+    </div>
+    <div class="botones"><a class="btn" data-calendario target="_blank" rel="noopener">Agregar a mi calendario</a></div>
+  </section>
+
+  <section>
+    <h2>Dónde y cuándo</h2>
+    <div class="lugar">
+      <h3>Ceremonia religiosa</h3>
+      <p>5:00 pm<br>Catedral de San Ildefonso<br><span class="suave">Calle 60, Centro, Mérida</span></p>
+      <div class="botones">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Catedral%20de%20San%20Ildefonso%20M%C3%A9rida" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </div>
+    <div class="lugar">
+      <h3>Recepción</h3>
+      <p>7:30 pm<br>Hacienda Xcanatún<br><span class="suave">Carretera Mérida-Progreso km 12</span></p>
+      <iframe class="mapa" loading="lazy" title="Mapa de la recepción" src="https://www.google.com/maps?q=Hacienda%20Xcanat%C3%BAn%20M%C3%A9rida&output=embed"></iframe>
+      <div class="botones">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Hacienda%20Xcanat%C3%BAn%20M%C3%A9rida" target="_blank" rel="noopener">Google Maps</a>
+        <a class="btn" href="https://waze.com/ul?q=Hacienda%20Xcanat%C3%BAn%20M%C3%A9rida&navigate=yes" target="_blank" rel="noopener">Waze</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>El día</h2>
+    <ol class="itinerario">
+      <li><time>5:00 pm</time><span>Ceremonia religiosa</span></li>
+      <li><time>6:30 pm</time><span>Traslado a la hacienda y cóctel</span></li>
+      <li><time>8:00 pm</time><span>Cena</span></li>
+      <li><time>9:30 pm</time><span>Primer baile</span></li>
+      <li><time>9:45 pm</time><span>Fiesta hasta que el cuerpo aguante</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Vestimenta</h2>
+    <p>Formal. Mérida en abril es caluroso: las telas frescas son bienvenidas.</p>
+    <p class="suave">El blanco y el marfil son para la novia.</p>
+    <div class="muestras">
+      <span style="--c:#FFFFFF" role="img" aria-label="Blanco"></span>
+      <span style="--c:#F3EBD8" role="img" aria-label="Marfil"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Regalos</h2>
+    <p>Su compañía es el mejor regalo. Si quieren tener un detalle con nosotros:</p>
+    <div class="dato">
+      <div><b>Liverpool</b><br><span class="suave">Evento 51234568</span></div>
+      <a class="btn" href="https://mesaderegalos.liverpool.com.mx/" target="_blank" rel="noopener">Ver mesa</a>
+    </div>
+    <div class="dato">
+      <div><b>Amazon</b><br><span class="suave">Lista "Mariana y Diego"</span></div>
+      <a class="btn" href="https://www.amazon.com.mx/wedding" target="_blank" rel="noopener">Ver lista</a>
+    </div>
+    <div class="dato">
+      <div><b>Transferencia</b><br><span class="suave">Banco Ejemplo, CLABE 0000 0000 0000 0000 00</span></div>
+      <button class="btn" data-copiar="000000000000000000">Copiar</button>
+    </div>
+  </section>
+
+  <section id="confirmar">
+    <h2>Confirma tu asistencia</h2>
+    <div class="pase" data-pase hidden>
+      <span data-invitado></span>
+      <p>Hemos reservado lugar para <b data-num-pases></b>.</p>
+    </div>
+    <p>Amamos a sus peques, pero esta celebración es solo para adultos.</p>
+    <p class="suave">Confirma antes del 15 de marzo.</p>
+    <form class="rsvp" data-rsvp>
+      <label>Nombre<input name="nombre" required autocomplete="name"></label>
+      <fieldset>
+        <legend>¿Nos acompañas?</legend>
+        <div class="opciones">
+          <label><input type="radio" name="asiste" value="si" checked> Sí, ahí estaré</label>
+          <label><input type="radio" name="asiste" value="no"> No podré ir</label>
+        </div>
+      </fieldset>
+      <label>¿Cuántas personas asistirán?<select name="asistentes"></select></label>
+      <label>Mensaje para los novios (opcional)<textarea name="mensaje" rows="3"></textarea></label>
+      <button class="btn btn-lleno">Enviar confirmación por WhatsApp</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <svg class="rama" aria-hidden="true"><use href="#rama"/></svg>
+  <p class="firma">Mariana y Diego</p>
+</footer>
+
+<script src="../js/invitacion.js"></script>
+</body>
+</html>

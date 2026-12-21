@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitaciones web</title>
+<meta name="description" content="Invitaciones web para XV años, bodas, bautizos y posadas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital@1&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Fraunces:ital,wght@1,300&family=Lilita+One&family=Pinyon+Script&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 400 1.05rem/1.6 "Bricolage Grotesque", sans-serif; color: #1D1B26; background: #F7F6FA; }
+  main { max-width: 60rem; margin: auto; padding: 3.5rem 1.25rem 4rem; }
+  h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1.05; font-weight: 600; max-width: 14ch; }
+  main > p { max-width: 38rem; margin-top: 1rem; color: #55516A; }
+  ul { list-style: none; padding: 0; margin-top: 2.5rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  li { display: grid; border-radius: 1rem; overflow: hidden; background: var(--bg); color: var(--ink); }
+  li a { color: inherit; }
+  .demo { display: grid; place-items: center; min-height: 14rem; padding: 1.5rem; text-decoration: none; text-align: center; }
+  .demo span { font: var(--f); line-height: 1.1; }
+  .demo small { display: block; margin-top: .5rem; font: 400 .95rem/1.4 "Bricolage Grotesque", sans-serif; opacity: .8; }
+  .pase { padding: .9rem 1.5rem; font-size: .9rem; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+  a:focus-visible { outline: 3px solid #E4007C; outline-offset: -3px; }
+  .xv { --bg: #2A0712; --ink: #F4E2A8; --f: 4rem "Pinyon Script", cursive; }
+  .boda { --bg: #34412B; --ink: #F3F1E7; --f: italic 3rem "Bodoni Moda", serif; }
+  .bautizo { --bg: #DCEAF7; --ink: #1E3456; --f: italic 300 3.4rem "Fraunces", serif; }
+  .posada { --bg: #1F1547; --ink: #FFC72C; --f: 3.6rem "Lilita One", sans-serif; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Invitaciones web para tu fiesta</h1>
+  <p>Ábrelas en el celular: así las verán tus invitados. Cada una tiene cuenta regresiva, mapa, código de vestimenta, regalos y confirmación por WhatsApp. El segundo link de cada una muestra cómo se ve con el nombre del invitado.</p>
+  <ul>
+    <li class="xv">
+      <a class="demo" href="xv-valentina/"><span>Valentina<small>XV años</small></span></a>
+      <a class="pase" href="xv-valentina/?invitado=Familia%20L%C3%B3pez&amp;pases=4">Ver con pase para la familia López</a>
+    </li>
+    <li class="boda">
+      <a class="demo" href="boda-mariana-y-diego/"><span>Mariana &amp; Diego<small>Boda</small></span></a>
+      <a class="pase" href="boda-mariana-y-diego/?invitado=Tía%20Carmen&amp;pases=2">Ver con pase para la tía Carmen</a>
+    </li>
+    <li class="bautizo">
+      <a class="demo" href="bautizo-santiago/"><span>Santiago<small>Bautizo</small></span></a>
+      <a class="pase" href="bautizo-santiago/?invitado=Familia%20Ruiz&amp;pases=3">Ver con pase para la familia Ruiz</a>
+    </li>
+    <li class="posada">
+      <a class="demo" href="posada-familia-montes/"><span>Posada<small>Familia Montes</small></span></a>
+      <a class="pase" href="posada-familia-montes/?invitado=Los%20vecinos%20del%204&amp;pases=5">Ver con pase para los vecinos del 4</a>
+    </li>
+  </ul>
+</main>
+</body>
+</html>
