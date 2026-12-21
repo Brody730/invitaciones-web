@@ -11,24 +11,41 @@
 <meta name="theme-color" content="#1F1547">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Lilita+One&display=swap">
 <link rel="stylesheet" href="../css/base.css">
 <style>
   :root {
     --bg: #1F1547; --ink: #FFF3E3; --muted: #CBBFEA; --accent: #E4007C; --on-accent: #FFFFFF;
-    --linea: rgba(255, 243, 227, .22);
+    --linea: rgba(255, 243, 227, .22); --caja: rgba(255, 243, 227, .06);
     --rosa: #E4007C; --naranja: #FF8A00; --verde: #00A86B; --amarillo: #FFC72C; --turquesa: #00B3C6;
     --f-display: "Lilita One", sans-serif; --f-body: "Bricolage Grotesque", sans-serif;
-    --h2: 2.6rem; --r-card: 1rem; --r-campo: .6rem; --r-btn: .8rem;
+    --h2: 2.6rem; --r-card: 1rem; --r-campo: .6rem; --r-btn: .8rem; --r-foto: 2px;
+    --rafaga: #E4007C, #FF8A00, #00A86B, #FFC72C, #00B3C6;
+    --revela: rebota;
     color-scheme: dark;
   }
+  @keyframes rebota { from { opacity: 0; transform: scale(.8) translateY(1rem); } 60% { opacity: 1; transform: scale(1.04); } to { opacity: 1; transform: none; } }
   h2 { color: var(--amarillo); }
 
-  .portada .pinata { width: 9rem; animation: columpio 2.4s ease-in-out infinite alternate; transform-origin: 50% -40%; }
-  @keyframes columpio { from { rotate: -7deg; } to { rotate: 7deg; } }
-  .portada p { max-width: 16rem; font: 1.6rem/1.2 var(--f-display); }
+  /* Portada: piñata que se rompe */
+  .portada { gap: 1.5rem; }
+  .pinata {
+    position: relative; width: 11rem; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer;
+    transform-origin: 50% -45vh; animation: columpio 2.4s ease-in-out infinite alternate;
+  }
+  .pinata::before { content: ""; position: absolute; left: 50%; bottom: 90%; width: 2px; height: 50vh; background: var(--ink); opacity: .7; }
+  .pinata svg { overflow: visible; }
+  @keyframes columpio { from { rotate: -6deg; } to { rotate: 6deg; } }
+  .pico, .centro { transition: transform .6s cubic-bezier(.2, .6, .3, 1) .5s, opacity .5s .65s; }
+  .abriendo .pinata { animation: golpe .5s ease-in-out; }
+  @keyframes golpe { 20% { rotate: -14deg; scale: .94; } 45% { rotate: 12deg; scale: 1.05; } 70% { rotate: -8deg; } }
+  .abriendo .pico { transform: translateY(-120px) rotate(35deg); opacity: 0; }
+  .abriendo .centro { transform: scale(1.9); opacity: 0; }
+  .portada p { max-width: 17rem; font: 1.55rem/1.2 var(--f-display); }
+  .portada .instruccion { font: 600 1rem/1.4 var(--f-body); color: var(--amarillo); }
 
-  /* Papel picado: banderitas recortadas con una máscara SVG */
+  /* Papel picado y foquitos */
   .picado { position: absolute; top: 1.25rem; left: 0; right: 0; display: flex; justify-content: center; gap: 3px; overflow: hidden; border-top: 2px solid var(--ink); }
   .picado svg { flex: none; width: clamp(3.5rem, 16vw, 5.5rem); transform-origin: 50% 0; animation: mecer 2.6s ease-in-out infinite alternate; }
   .picado svg:nth-child(5n+1) { fill: var(--rosa); }
@@ -38,36 +55,65 @@
   .picado svg:nth-child(5n) { fill: var(--turquesa); }
   .picado svg:nth-child(even) { animation-delay: -1.3s; }
   @keyframes mecer { from { rotate: -3deg; } to { rotate: 3deg; } }
+  .foquitos { position: absolute; top: 6.6rem; left: 0; right: 0; height: 3rem; }
+  .foquitos svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .foquitos i {
+    position: absolute; left: var(--x); top: var(--y); width: 10px; height: 14px; margin-left: -5px;
+    border-radius: 45% 45% 50% 50%; background: var(--c); box-shadow: 0 0 12px 3px var(--c);
+    animation: prende 1.3s ease-in-out infinite alternate;
+  }
+  .foquitos i:nth-child(odd) { animation-delay: -.65s; }
+  @keyframes prende { from { opacity: .35; box-shadow: 0 0 2px 0 var(--c); } }
 
-  .hero { padding-top: 10rem; }
+  .hero { padding-top: 11rem; }
   .hero .titulo { display: flex; font: 400 clamp(5rem, 26vw, 10rem)/1 var(--f-display); margin: .5rem 0 1rem; }
+  .titulo span { display: inline-block; animation: ola 2.4s ease-in-out infinite; }
   .titulo span:nth-child(1) { color: var(--rosa); rotate: -6deg; }
-  .titulo span:nth-child(2) { color: var(--naranja); rotate: 4deg; translate: 0 .06em; }
-  .titulo span:nth-child(3) { color: var(--verde); rotate: -3deg; }
-  .titulo span:nth-child(4) { color: var(--amarillo); rotate: 5deg; translate: 0 .04em; }
-  .titulo span:nth-child(5) { color: var(--turquesa); rotate: -4deg; }
-  .titulo span:nth-child(6) { color: var(--rosa); rotate: 6deg; translate: 0 .05em; }
+  .titulo span:nth-child(2) { color: var(--naranja); rotate: 4deg; animation-delay: .15s; }
+  .titulo span:nth-child(3) { color: var(--verde); rotate: -3deg; animation-delay: .3s; }
+  .titulo span:nth-child(4) { color: var(--amarillo); rotate: 5deg; animation-delay: .45s; }
+  .titulo span:nth-child(5) { color: var(--turquesa); rotate: -4deg; animation-delay: .6s; }
+  .titulo span:nth-child(6) { color: var(--rosa); rotate: 6deg; animation-delay: .75s; }
+  @keyframes ola { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-.12em); } }
   .hero .cuando { font-size: 1.2rem; font-weight: 600; }
 
-  .confeti { position: fixed; }
-  .confeti i { width: 7px; height: 12px; border-radius: 2px; opacity: .55; }
-  .confeti i:nth-child(5n+1) { background: var(--rosa); }
-  .confeti i:nth-child(5n+2) { background: var(--naranja); }
-  .confeti i:nth-child(5n+3) { background: var(--verde); }
-  .confeti i:nth-child(5n+4) { background: var(--amarillo); }
-  .confeti i:nth-child(5n) { background: var(--turquesa); }
+  .particulas i { width: 7px; height: 12px; border-radius: 2px; opacity: .55; }
+  .particulas i:nth-child(5n+1) { background: var(--rosa); }
+  .particulas i:nth-child(5n+2) { background: var(--naranja); }
+  .particulas i:nth-child(5n+3) { background: var(--verde); }
+  .particulas i:nth-child(5n+4) { background: var(--amarillo); }
+  .particulas i:nth-child(5n) { background: var(--turquesa); }
+  .rafaga i:nth-child(3n) { border-radius: 50%; width: 11px; height: 11px; }
 
   .frase { font-size: 1.3rem; }
+  .cuenta div { background: var(--caja); }
+  .cuenta div:nth-child(1) { border-color: var(--rosa); }
+  .cuenta div:nth-child(2) { border-color: var(--naranja); }
+  .cuenta div:nth-child(3) { border-color: var(--verde); }
+  .cuenta div:nth-child(4) { border-color: var(--turquesa); }
+  .itinerario li:nth-child(5n+1)::before { background: var(--rosa); box-shadow: 0 0 0 4px var(--bg), 0 0 14px var(--rosa); }
+  .itinerario li:nth-child(5n+2)::before { background: var(--naranja); box-shadow: 0 0 0 4px var(--bg), 0 0 14px var(--naranja); }
+  .itinerario li:nth-child(5n+3)::before { background: var(--verde); box-shadow: 0 0 0 4px var(--bg), 0 0 14px var(--verde); }
+  .itinerario li:nth-child(5n+4)::before { background: var(--amarillo); box-shadow: 0 0 0 4px var(--bg), 0 0 14px var(--amarillo); }
+  .itinerario li:nth-child(5n)::before { background: var(--turquesa); box-shadow: 0 0 0 4px var(--bg), 0 0 14px var(--turquesa); }
   .itinerario time { color: var(--amarillo); font-weight: 600; }
   .traer { display: grid; gap: .6rem; padding: 0; list-style: none; text-align: left; }
-  .traer li { padding: 1rem 1.15rem; border-radius: var(--r-card); background: rgba(255, 243, 227, .07); border-left: 5px solid var(--c); }
+  .traer li { padding: 1rem 1.15rem; border-radius: var(--r-card); background: var(--caja); border-left: 5px solid var(--c); }
+
+  /* Fotos tipo polaroid con cinta */
+  .galeria { padding-top: 1.75rem; }
+  .galeria figure { position: relative; padding: .55rem .55rem 0; background: #FFF3E3; color: #1F1547; rotate: -2.5deg; box-shadow: 0 14px 28px rgba(0, 0, 0, .35); }
+  .galeria figure:nth-child(even) { rotate: 2.5deg; }
+  .galeria figure::before { content: ""; position: absolute; top: -12px; left: 50%; width: 72px; height: 24px; translate: -50% 0; rotate: -4deg; background: rgba(255, 199, 44, .8); }
+  .galeria figcaption { padding: .5rem 0 .7rem; font: 1.15rem/1.2 var(--f-display); }
+
   .pase { border: 2px dashed var(--amarillo); }
   .pase [data-invitado] { display: block; font: 2rem/1.2 var(--f-display); color: var(--amarillo); margin-bottom: .4rem; }
   footer .firma { font: 2.6rem/1.2 var(--f-display); color: var(--rosa); }
 </style>
 </head>
 <body data-evento="la posada de la familia Montes" data-fecha="2026-12-23T19:00:00-06:00" data-duracion="5"
-      data-lugar="Coyoacán, Ciudad de México" data-whatsapp="520000000000" data-pases="4">
+      data-lugar="Coyoacán, Ciudad de México" data-whatsapp="520000000000" data-pases="4" data-espera="1100">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -93,26 +139,30 @@
 </svg>
 
 <div class="portada">
-  <svg class="pinata" viewBox="-60 -60 120 120" aria-hidden="true">
-    <use href="#pico" fill="#E4007C"/>
-    <use href="#pico" fill="#FF8A00" transform="rotate(51.43)"/>
-    <use href="#pico" fill="#00A86B" transform="rotate(102.86)"/>
-    <use href="#pico" fill="#00B3C6" transform="rotate(154.29)"/>
-    <use href="#pico" fill="#E4007C" transform="rotate(205.71)"/>
-    <use href="#pico" fill="#FF8A00" transform="rotate(257.14)"/>
-    <use href="#pico" fill="#00A86B" transform="rotate(308.57)"/>
-    <circle r="24" fill="#FFC72C"/>
-    <circle r="13" fill="none" stroke="#E4007C" stroke-width="3" stroke-dasharray="4 4"/>
-  </svg>
+  <button class="pinata" data-abrir aria-label="Romper la piñata y abrir la invitación">
+    <svg viewBox="-60 -60 120 120" aria-hidden="true">
+      <g><use class="pico" href="#pico" fill="#E4007C"/></g>
+      <g transform="rotate(51.43)"><use class="pico" href="#pico" fill="#FF8A00"/></g>
+      <g transform="rotate(102.86)"><use class="pico" href="#pico" fill="#00A86B"/></g>
+      <g transform="rotate(154.29)"><use class="pico" href="#pico" fill="#00B3C6"/></g>
+      <g transform="rotate(205.71)"><use class="pico" href="#pico" fill="#E4007C"/></g>
+      <g transform="rotate(257.14)"><use class="pico" href="#pico" fill="#FF8A00"/></g>
+      <g transform="rotate(308.57)"><use class="pico" href="#pico" fill="#00A86B"/></g>
+      <g class="centro">
+        <circle r="24" fill="#FFC72C"/>
+        <circle r="13" fill="none" stroke="#E4007C" stroke-width="3" stroke-dasharray="4 4"/>
+      </g>
+    </svg>
+  </button>
   <p>La familia Montes te invita a su posada</p>
-  <button class="btn btn-lleno" data-abrir>Abrir invitación</button>
+  <p class="instruccion">Dale a la piñata para abrir tu invitación</p>
 </div>
 
 <!-- Pon aquí la canción como musica.mp3; si no existe, el botón no aparece -->
 <audio id="musica" src="musica.mp3" loop preload="metadata"></audio>
 <button class="musica" data-musica aria-label="Música" aria-pressed="false">♪</button>
 
-<div class="particulas confeti" data-particulas="26" aria-hidden="true"></div>
+<div class="particulas fijas" data-particulas="26" aria-hidden="true"></div>
 
 <main>
   <header class="hero">
@@ -128,9 +178,23 @@
       <svg viewBox="0 0 100 120"><rect width="100" height="120" mask="url(#corte)"/></svg>
       <svg viewBox="0 0 100 120"><rect width="100" height="120" mask="url(#corte)"/></svg>
     </div>
+    <div class="foquitos" aria-hidden="true">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 4Q50 130 100 4" fill="none" stroke="#FFF3E3" stroke-opacity=".6" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+      <i style="--x:5%;--y:18%;--c:var(--rosa)"></i>
+      <i style="--x:15%;--y:38%;--c:var(--amarillo)"></i>
+      <i style="--x:25%;--y:52%;--c:var(--turquesa)"></i>
+      <i style="--x:35%;--y:62%;--c:var(--naranja)"></i>
+      <i style="--x:45%;--y:67%;--c:var(--verde)"></i>
+      <i style="--x:55%;--y:67%;--c:var(--rosa)"></i>
+      <i style="--x:65%;--y:62%;--c:var(--amarillo)"></i>
+      <i style="--x:75%;--y:52%;--c:var(--turquesa)"></i>
+      <i style="--x:85%;--y:38%;--c:var(--naranja)"></i>
+      <i style="--x:95%;--y:18%;--c:var(--verde)"></i>
+    </div>
     <p class="entra">La familia Montes te invita a su</p>
     <h1 class="titulo entra" style="--i:1" aria-label="Posada"><span>P</span><span>o</span><span>s</span><span>a</span><span>d</span><span>a</span></h1>
     <p class="cuando entra" style="--i:2">Miércoles 23 de diciembre, 7:00 pm</p>
+    <span class="desliza" aria-hidden="true"></span>
   </header>
 
   <section>
@@ -146,6 +210,18 @@
       <div><b data-s>00</b><span>segundos</span></div>
     </div>
     <div class="botones"><a class="btn" data-calendario target="_blank" rel="noopener">Agregar a mi calendario</a></div>
+  </section>
+
+  <section>
+    <h2>La del año pasado</h2>
+    <div class="galeria">
+      <figure><img src="https://images.unsplash.com/photo-1778472468507-335011815f7f?auto=format&fit=crop&w=800&q=70" alt="Piñata de estrella" loading="lazy"><figcaption>La estrella</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1570200194303-1a68bd7e86ee?auto=format&fit=crop&w=800&q=70" alt="Pegándole a la piñata" loading="lazy"><figcaption>¡Dale, dale!</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1513625047154-f390b1b0df20?auto=format&fit=crop&w=800&q=70" alt="Foquitos en el patio de noche" loading="lazy"><figcaption>El patio</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1528185796833-c5827a298584?auto=format&fit=crop&w=800&q=70" alt="Piñata de burrito" loading="lazy"><figcaption>El burrito</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1573757747798-62adbde0f981?auto=format&fit=crop&w=800&q=70" alt="Luces de colores" loading="lazy"><figcaption>Las luces</figcaption></figure>
+    </div>
+    <p class="suave">Este año va a estar mejor.</p>
   </section>
 
   <section>
@@ -202,6 +278,7 @@
 <footer>
   <p class="firma">¡Te esperamos!</p>
   <p class="suave">Familia Montes</p>
+  <p class="hecho">Hecho por <a href="https://wa.me/527831120027" target="_blank" rel="noopener">Jozet Ramírez · Servicios Tecnológicos</a></p>
 </footer>
 
 <script src="../js/invitacion.js"></script>

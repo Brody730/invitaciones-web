@@ -4,34 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Invitaciones web</title>
-<meta name="description" content="Invitaciones web para XV años, bodas, bautizos y posadas.">
+<meta name="description" content="Invitaciones web para bodas, XV años, cumpleaños y posadas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital@1&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Fraunces:ital,wght@1,300&family=Lilita+One&family=Pinyon+Script&display=swap">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital@1&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Lilita+One&family=Monoton&family=Pinyon+Script&display=swap">
 <style>
   * { box-sizing: border-box; margin: 0; }
-  body { font: 400 1.05rem/1.6 "Bricolage Grotesque", sans-serif; color: #1D1B26; background: #F7F6FA; }
-  main { max-width: 60rem; margin: auto; padding: 3.5rem 1.25rem 4rem; }
-  h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1.05; font-weight: 600; max-width: 14ch; }
-  main > p { max-width: 38rem; margin-top: 1rem; color: #55516A; }
-  ul { list-style: none; padding: 0; margin-top: 2.5rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
-  li { display: grid; border-radius: 1rem; overflow: hidden; background: var(--bg); color: var(--ink); }
-  li a { color: inherit; }
-  .demo { display: grid; place-items: center; min-height: 14rem; padding: 1.5rem; text-decoration: none; text-align: center; }
-  .demo span { font: var(--f); line-height: 1.1; }
-  .demo small { display: block; margin-top: .5rem; font: 400 .95rem/1.4 "Bricolage Grotesque", sans-serif; opacity: .8; }
-  .pase { padding: .9rem 1.5rem; font-size: .9rem; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
-  a:focus-visible { outline: 3px solid #E4007C; outline-offset: -3px; }
-  .xv { --bg: #2A0712; --ink: #F4E2A8; --f: 4rem "Pinyon Script", cursive; }
-  .boda { --bg: #34412B; --ink: #F3F1E7; --f: italic 3rem "Bodoni Moda", serif; }
-  .bautizo { --bg: #DCEAF7; --ink: #1E3456; --f: italic 300 3.4rem "Fraunces", serif; }
-  .posada { --bg: #1F1547; --ink: #FFC72C; --f: 3.6rem "Lilita One", sans-serif; }
+  body { font: 400 1.05rem/1.6 "Bricolage Grotesque", sans-serif; color: #F4F1FA; background: #14111C; }
+  main { max-width: 64rem; margin: auto; padding: 3.5rem 1.25rem 2rem; }
+  h1 { font-size: clamp(2.4rem, 8vw, 4rem); line-height: 1; font-weight: 800; letter-spacing: -.03em; max-width: 13ch; }
+  main > p { max-width: 38rem; margin-top: 1rem; color: #B7B0C8; }
+  ul { list-style: none; padding: 0; margin-top: 2.5rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+  li { position: relative; display: grid; overflow: hidden; border-radius: 1.25rem; color: var(--ink); background: var(--bg); }
+  li::before { content: ""; position: absolute; inset: 0; background: var(--foto) center / cover; transition: transform .8s ease; }
+  li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 10%, var(--bg) 88%); }
+  li:hover::before { transform: scale(1.06); }
+  li a { position: relative; z-index: 1; color: inherit; }
+  .demo { display: grid; align-content: end; justify-items: center; min-height: 22rem; padding: 1.5rem; text-decoration: none; text-align: center; }
+  .demo span { font: var(--f); line-height: 1.1; text-shadow: 0 2px 16px rgba(0, 0, 0, .45); }
+  .demo small { display: block; margin-top: .5rem; font: 600 .95rem/1.4 "Bricolage Grotesque", sans-serif; }
+  .pase { padding: .9rem 1.5rem; font-size: .9rem; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); background: var(--bg); }
+  a:focus-visible { outline: 3px solid #FF3DA5; outline-offset: -3px; }
+  .xv { --bg: #0A1430; --ink: #E3ECF9; --f: 4rem "Pinyon Script", cursive; --foto: url("https://images.unsplash.com/photo-1763959951409-430bfebd5515?auto=format&fit=crop&w=700&q=70"); }
+  .boda { --bg: #34412B; --ink: #F3F1E7; --f: italic 2.8rem "Bodoni Moda", serif; --foto: url("https://images.unsplash.com/photo-1622277583249-4c1fad490804?auto=format&fit=crop&w=700&q=70"); }
+  .cumple { --bg: #120A1F; --ink: #FFE3F3; --f: 2.6rem "Monoton", sans-serif; --foto: url("https://images.unsplash.com/photo-1531971843716-2b9c25dbdece?auto=format&fit=crop&w=700&q=70"); }
+  .posada { --bg: #1F1547; --ink: #FFC72C; --f: 3.6rem "Lilita One", sans-serif; --foto: url("https://images.unsplash.com/photo-1778472468507-335011815f7f?auto=format&fit=crop&w=700&q=70"); }
+  .contacto { margin-top: 3rem; padding: 2rem 1.5rem; border-radius: 1.25rem; background: linear-gradient(135deg, #FF3DA5, #8B5CF6); text-align: center; }
+  .contacto h2 { font-size: 1.6rem; font-weight: 800; }
+  .contacto p { margin-top: .5rem; }
+  .contacto a { display: inline-block; margin-top: 1.25rem; padding: .85em 1.75em; border-radius: 999px; background: #FFFFFF; color: #14111C; font-weight: 600; text-decoration: none; }
+  footer { padding: 2rem 1.25rem 3rem; text-align: center; font-size: .85rem; color: #8F88A3; }
 </style>
 </head>
 <body>
 <main>
   <h1>Invitaciones web para tu fiesta</h1>
-  <p>Ábrelas en el celular: así las verán tus invitados. Cada una tiene cuenta regresiva, mapa, código de vestimenta, regalos y confirmación por WhatsApp. El segundo link de cada una muestra cómo se ve con el nombre del invitado.</p>
+  <p>Tu invitación como una página que se comparte por WhatsApp: se abre con animación y trae fotos, cuenta regresiva, mapa, regalos y confirmación de asistencia. Ábrelas en tu celular para verlas como tus invitados. El segundo link de cada una la muestra con el nombre de un invitado.</p>
   <ul>
     <li class="xv">
       <a class="demo" href="xv-valentina/"><span>Valentina<small>XV años</small></span></a>
@@ -41,15 +50,23 @@
       <a class="demo" href="boda-mariana-y-diego/"><span>Mariana &amp; Diego<small>Boda</small></span></a>
       <a class="pase" href="boda-mariana-y-diego/?invitado=Tía%20Carmen&amp;pases=2">Ver con pase para la tía Carmen</a>
     </li>
-    <li class="bautizo">
-      <a class="demo" href="bautizo-santiago/"><span>Santiago<small>Bautizo</small></span></a>
-      <a class="pase" href="bautizo-santiago/?invitado=Familia%20Ruiz&amp;pases=3">Ver con pase para la familia Ruiz</a>
+    <li class="cumple">
+      <a class="demo" href="cumple-andrea-30/"><span>Andrea 30<small>Cumpleaños</small></span></a>
+      <a class="pase" href="cumple-andrea-30/?invitado=Caro%20y%20Luis&amp;pases=2">Ver con pase para Caro y Luis</a>
     </li>
     <li class="posada">
       <a class="demo" href="posada-familia-montes/"><span>Posada<small>Familia Montes</small></span></a>
       <a class="pase" href="posada-familia-montes/?invitado=Los%20vecinos%20del%204&amp;pases=5">Ver con pase para los vecinos del 4</a>
     </li>
   </ul>
+
+  <section class="contacto">
+    <h2>¿Tienes boda, XV años o un evento en puerta?</h2>
+    <p>Cuéntame de tu fiesta y te digo cómo quedaría la tuya.</p>
+    <a href="https://wa.me/527831120027?text=Hola%2C%20me%20interesa%20una%20invitaci%C3%B3n%20web" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+    <p>Lunes a viernes, de 8 a 8.</p>
+  </section>
 </main>
+<footer>Hecho por Jozet Ramírez · Servicios Tecnológicos</footer>
 </body>
 </html>

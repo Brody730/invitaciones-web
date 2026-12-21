@@ -11,42 +11,64 @@
 <meta name="theme-color" content="#34412B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="../css/base.css">
 <style>
   :root {
     --bg: #EDEFE4; --ink: #253022; --muted: #5F6B57; --accent: #34412B; --on-accent: #F3F1E7;
-    --linea: rgba(37, 48, 34, .2); --laton: #A9844C;
+    --linea: rgba(37, 48, 34, .2); --laton: #A9844C; --caja: rgba(255, 255, 255, .45);
     --f-display: "Bodoni Moda", serif; --f-body: "Jost", sans-serif;
-    --h2: 2.5rem; --cuenta: 3.25rem; --r-btn: 0; --r-campo: 0;
+    --h2: 2.5rem; --cuenta: 2.6rem; --r-btn: 0; --r-campo: 0; --r-foto: 999px 999px 0 0;
+    --rafaga: #A9844C, #F3F1E7, #7D8F5F, #E7C9B5, #C9A46A;
+    --revela: desliza;
+    --portada: #34412B;
+    --sobre: #F3F0E4; --sobre-solapa: linear-gradient(#F7F5EC, #E9E5D4);
+    --sobre-interior: radial-gradient(circle, #56673F 2px, transparent 2.5px) 0 0 / 14px 14px, #34412B;
+    --carta: #FFFFFF; --carta-tinta: #253022;
+    --sello: radial-gradient(circle at 35% 30%, #E2C08A, #A9844C 55%, #6F5428); --sello-tinta: #2E2414;
   }
+  @keyframes desliza { from { opacity: 0; transform: translateX(-1.75rem); } to { opacity: 1; transform: none; } }
   body { font-weight: 300; }
   h2 { font-style: italic; }
   /* Secciones alineadas a la izquierda, como página de revista; la portada queda centrada */
   main > section { text-align: left; }
   main > section .botones, main > section .cuenta, main > section .muestras { justify-content: flex-start; }
 
-  .portada, .hero { background: #34412B; color: #F3F1E7; }
-  .portada .monograma { font: italic 400 4.5rem/1 var(--f-display); color: var(--laton); }
-  .portada p { font-size: 1.15rem; letter-spacing: .02em; }
-  .portada .btn { border-color: var(--laton); background: var(--laton); color: #1F271B; }
+  .sobre-carta .nombre { font: italic 400 1.9rem/1.2 var(--f-display); }
+  .sobre-carta small { font-size: .85rem; letter-spacing: .04em; }
+  .portada .instruccion { color: #D9D6C6; }
+  .sello { font: italic 400 1.6rem/1 var(--f-display); }
 
-  .rama { width: min(62vw, 16rem); aspect-ratio: 5 / 3; color: var(--laton); }
-  .hero .rama:last-child { transform: scale(-1, -1); margin-top: 2.5rem; }
-  .hero .rama:first-child { margin-bottom: 2rem; }
-  .hero .nombres { position: relative; isolation: isolate; margin: .75rem 0; font: 400 clamp(3.4rem, 16vw, 6.5rem)/1 var(--f-display); }
-  .hero .nombres span { display: block; }
-  .hero .nombres .y {
-    position: absolute; inset: 0; z-index: -1; display: grid; place-items: center;
-    font-size: 3.2em; line-height: 1; font-style: italic; translate: -.25em -.15em; color: var(--laton); opacity: .55;
+  .hero { background: #34412B; color: #F3F1E7; padding-top: 3rem; }
+  .marco { position: relative; margin-bottom: 1.75rem; }
+  .arco {
+    position: relative; overflow: hidden; width: min(62vw, 17rem); aspect-ratio: 3 / 4; margin: 0;
+    border-radius: 999px 999px 0 0; outline: 1px solid var(--laton); outline-offset: 7px;
   }
-  .hero .cuando { margin-top: 1.25rem; font-size: 1.1rem; letter-spacing: .03em; }
+  .arco img { width: 100%; height: 100%; object-fit: cover; animation: kenburns 22s ease-in-out infinite alternate; }
+  .arco::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(transparent, #34412B); }
+  .rama { position: absolute; width: 58%; aspect-ratio: 5 / 3; color: var(--laton); stroke-dasharray: 240; }
+  .rama.izq { left: -30%; bottom: -4%; }
+  .rama.der { right: -30%; top: 2%; transform: scale(-1, -1); }
+  .abierta .rama { animation: dibuja 2.6s .9s ease-out both; }
+  @keyframes dibuja { from { stroke-dashoffset: 240; opacity: 0; } 15% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+  .hero .nos { font-size: .95rem; letter-spacing: .25em; text-transform: lowercase; color: #D9D6C6; }
+  .hero h1 { font: 400 clamp(2.6rem, 11vw, 4.6rem)/1.1 var(--f-display); margin: .35rem 0 .75rem; }
+  .hero h1 .y { font-style: italic; color: var(--laton); font-size: 1.15em; }
+  .hero .cuando { font-size: 1.05rem; letter-spacing: .03em; color: #D9D6C6; }
+
+  .particulas i { width: 13px; height: 6px; border-radius: 100% 0; background: var(--laton); opacity: .5; }
+  .particulas i:nth-child(3n) { background: #7D8F5F; }
+  .rafaga i { width: 12px; height: 7px; border-radius: 100% 0; }
 
   .historia p:first-of-type::first-letter { float: left; margin: .1em .12em 0 0; font: 400 4.2em/.8 var(--f-display); color: var(--laton); }
+  .cuenta div { border-color: transparent; border-top: 1px solid var(--laton); background: none; }
+  .itinerario li::before { background: var(--laton); box-shadow: 0 0 0 4px var(--bg); }
   .itinerario time { font-family: var(--f-display); font-style: italic; color: var(--laton); }
   .pase { background: var(--accent); color: var(--on-accent); border: 0; text-align: center; }
   .pase [data-invitado] { display: block; font: italic 400 2rem/1.2 var(--f-display); margin-bottom: .5rem; }
-  footer .rama { margin: 0 auto 1.5rem; }
+  footer .rama-pie { width: 9rem; aspect-ratio: 5 / 3; margin: 0 auto 1.5rem; color: var(--laton); }
   footer .firma { font: italic 400 2.5rem/1.2 var(--f-display); }
 </style>
 </head>
@@ -72,28 +94,51 @@
 </svg>
 
 <div class="portada">
-  <p class="monograma" aria-hidden="true">M&amp;D</p>
-  <p>Mariana y Diego se casan</p>
-  <button class="btn" data-abrir>Abrir invitación</button>
+  <div class="sobre">
+    <div class="sobre-fondo"></div>
+    <div class="sobre-carta"><span class="nombre">Mariana &amp; Diego</span><small>Nos casamos</small></div>
+    <div class="sobre-frente"></div>
+    <div class="sobre-solapa"></div>
+    <button class="sello" data-abrir aria-label="Abrir invitación">M&amp;D</button>
+  </div>
+  <p class="instruccion">Toca el sello para abrir tu invitación</p>
 </div>
 
 <!-- Pon aquí su canción como musica.mp3; si no existe, el botón no aparece -->
 <audio id="musica" src="musica.mp3" loop preload="metadata"></audio>
 <button class="musica" data-musica aria-label="Música" aria-pressed="false">♪</button>
 
+<div class="particulas fijas" data-particulas="12" aria-hidden="true"></div>
+
 <main>
   <header class="hero">
-    <svg class="rama entra" aria-hidden="true"><use href="#rama"/></svg>
-    <p class="entra" style="--i:1">Nos casamos</p>
-    <h1 class="nombres entra" style="--i:2"><span>Mariana</span><span class="y">&amp;</span><span>Diego</span></h1>
+    <div class="particulas" data-particulas="10" aria-hidden="true"></div>
+    <div class="marco entra">
+      <figure class="arco"><img src="https://images.unsplash.com/photo-1622277583249-4c1fad490804?auto=format&fit=crop&w=900&q=75" alt="Mariana y Diego bajo los arcos de la hacienda" fetchpriority="high"></figure>
+      <svg class="rama izq" aria-hidden="true"><use href="#rama"/></svg>
+      <svg class="rama der" aria-hidden="true"><use href="#rama"/></svg>
+    </div>
+    <p class="nos entra" style="--i:1">nos casamos</p>
+    <h1 class="entra" style="--i:2">Mariana <span class="y">&amp;</span> Diego</h1>
     <p class="cuando entra" style="--i:3">Sábado 24 de abril de 2027<br>Mérida, Yucatán</p>
-    <svg class="rama entra" style="--i:4" aria-hidden="true"><use href="#rama"/></svg>
+    <span class="desliza" aria-hidden="true"></span>
   </header>
 
   <section class="historia">
     <h2>Nuestra historia</h2>
     <p>Nos conocimos en la fila de una tortillería que no avanzaba. Ocho años, dos mudanzas y un perro después, decidimos que el resto de las filas las queremos hacer juntos.</p>
     <p>Nos encantaría que estuvieras ahí el día que lo hagamos oficial.</p>
+  </section>
+
+  <section>
+    <h2>Nosotros</h2>
+    <div class="galeria">
+      <figure><img src="https://images.unsplash.com/photo-1670312772801-8e892bc3d7e8?auto=format&fit=crop&w=800&q=70" alt="Mariana y Diego en la playa" loading="lazy"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1566251615470-1638646b7970?auto=format&fit=crop&w=800&q=70" alt="Mariana y Diego tomados de la mano" loading="lazy"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1599318725833-b51a13a779fd?auto=format&fit=crop&w=800&q=70" alt="El ramo de Mariana" loading="lazy"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1619905108604-8a1f21edd1e6?auto=format&fit=crop&w=800&q=70" alt="Mariana y Diego en el pasillo de la hacienda" loading="lazy"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1622398925373-3f91b1e275f5?auto=format&fit=crop&w=800&q=70" alt="Los anillos" loading="lazy"></figure>
+    </div>
   </section>
 
   <section>
@@ -143,7 +188,7 @@
     <h2>El día</h2>
     <ol class="itinerario">
       <li><time>5:00 pm</time><span>Ceremonia religiosa</span></li>
-      <li><time>6:30 pm</time><span>Traslado a la hacienda y cóctel</span></li>
+      <li><time>6:30 pm</time><span>Traslado a la hacienda</span></li>
       <li><time>8:00 pm</time><span>Cena</span></li>
       <li><time>9:30 pm</time><span>Primer baile</span></li>
       <li><time>9:45 pm</time><span>Fiesta hasta que el cuerpo aguante</span></li>
@@ -202,8 +247,9 @@
 </main>
 
 <footer>
-  <svg class="rama" aria-hidden="true"><use href="#rama"/></svg>
+  <svg class="rama-pie" aria-hidden="true"><use href="#rama"/></svg>
   <p class="firma">Mariana y Diego</p>
+  <p class="hecho">Hecho por <a href="https://wa.me/527831120027" target="_blank" rel="noopener">Jozet Ramírez · Servicios Tecnológicos</a></p>
 </footer>
 
 <script src="../js/invitacion.js"></script>

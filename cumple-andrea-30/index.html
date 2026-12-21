@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrea cumple 30</title>
+<meta name="description" content="Sábado 6 de febrero de 2027, 9:00 pm. Noche disco en Tuxpan. Abre tu regalo y confirma tu asistencia.">
+<meta property="og:title" content="Andrea cumple 30: noche disco">
+<meta property="og:description" content="Sábado 6 de febrero de 2027, 9:00 pm. Abre tu regalo y confirma tu asistencia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120A1F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monoton&family=Syne:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="../css/base.css">
+<style>
+  :root {
+    --bg: #120A1F; --ink: #F7F1FF; --muted: #B9A9D6; --accent: #FF3DA5; --on-accent: #FFFFFF;
+    --linea: rgba(247, 241, 255, .18); --caja: rgba(255, 255, 255, .05);
+    --rosa: #FF3DA5; --violeta: #8B5CF6; --cian: #22D3EE; --oro: #FFD166;
+    --f-display: "Syne", sans-serif; --f-body: "Syne", sans-serif;
+    --h2: 2.3rem; --cuenta: 2.5rem; --r-card: 1rem; --r-campo: .7rem; --r-foto: 1.25rem;
+    --rafaga: #FF3DA5, #8B5CF6, #22D3EE, #FFD166, #FFFFFF, #D9D9E6;
+    --revela: luz;
+    --portada: radial-gradient(100% 70% at 50% 40%, #2A1146, #120A1F 70%);
+    color-scheme: dark;
+  }
+  @keyframes luz { from { opacity: 0; transform: scale(.9); filter: brightness(2.5); } to { opacity: 1; transform: none; filter: none; } }
+  h2 {
+    width: fit-content; margin-inline: auto; font-weight: 800; letter-spacing: -.02em;
+    background: linear-gradient(90deg, var(--rosa), var(--violeta)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  /* Portada: caja de regalo que se abre */
+  .regalo { position: relative; width: 12rem; height: 12rem; border: 0; background: none; cursor: pointer; animation: flota 2.4s ease-in-out infinite; }
+  @keyframes flota { 50% { translate: 0 -10px; } }
+  .regalo > span { position: absolute; left: 50%; translate: -50% 0; }
+  .regalo .caja {
+    bottom: 0; width: 10rem; height: 7.5rem; border-radius: 6px;
+    background: linear-gradient(90deg, transparent 43%, var(--oro) 43% 57%, transparent 57%), linear-gradient(160deg, #FF5DB8, #A3168F);
+    box-shadow: inset 0 -12px 22px rgba(0, 0, 0, .25), 0 20px 40px -10px rgba(255, 61, 165, .6);
+  }
+  .regalo .tapa, .regalo .mono { transition: transform .8s cubic-bezier(.3, .7, .3, 1) .45s, opacity .5s .8s; }
+  .regalo .tapa {
+    bottom: 7.1rem; width: 11.2rem; height: 2.5rem; border-radius: 6px; z-index: 1;
+    background: linear-gradient(90deg, transparent 44%, #FFE08A 44% 56%, transparent 56%), linear-gradient(160deg, #FF7CC6, #C2189F);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, .25);
+  }
+  .regalo .mono { bottom: 9.3rem; width: 6rem; height: 2.6rem; z-index: 2; }
+  .regalo .mono::before, .regalo .mono::after {
+    content: ""; position: absolute; bottom: 0; width: 2.7rem; height: 1.9rem;
+    border: .55rem solid var(--oro); border-radius: 50%;
+  }
+  .regalo .mono::before { left: .1rem; rotate: -28deg; }
+  .regalo .mono::after { right: .1rem; rotate: 28deg; }
+  .regalo::before {
+    content: ""; position: absolute; inset: -70%; z-index: -1; border-radius: 50%; opacity: 0; scale: .3;
+    background: repeating-conic-gradient(rgba(255, 255, 255, .35) 0 7deg, transparent 7deg 22deg);
+    -webkit-mask: radial-gradient(circle, #000 15%, transparent 62%); mask: radial-gradient(circle, #000 15%, transparent 62%);
+    transition: opacity .4s .6s, scale 1s .6s;
+  }
+  .abriendo .regalo { animation: sacude .5s ease-in-out; }
+  @keyframes sacude { 20% { rotate: -9deg; } 40% { rotate: 8deg; } 60% { rotate: -6deg; } 80% { rotate: 4deg; } }
+  .abriendo .regalo .tapa { transform: translate(-1rem, -10rem) rotate(-30deg); opacity: 0; }
+  .abriendo .regalo .mono { transform: translate(1.5rem, -12rem) rotate(25deg); opacity: 0; }
+  .abriendo .regalo::before { opacity: 1; scale: 1; }
+  .portada .instruccion { font-weight: 600; }
+
+  /* Portada interior: luces de pista */
+  .hero::before, .hero::after {
+    content: ""; position: absolute; top: -5%; z-index: -1; width: 70%; height: 115%; transform-origin: 50% 0;
+    background: linear-gradient(rgba(255, 61, 165, .45), transparent 85%);
+    clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); mix-blend-mode: screen;
+    animation: barre 5s ease-in-out infinite alternate;
+  }
+  .hero::before { left: -10%; rotate: -28deg; }
+  .hero::after { right: -10%; rotate: 28deg; background: linear-gradient(rgba(139, 92, 246, .5), transparent 85%); animation-delay: -2.5s; }
+  @keyframes barre { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+  .foto-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 10, 31, .35), rgba(18, 10, 31, .55) 50%, #120A1F 97%); }
+  .hero .ven { font-weight: 600; letter-spacing: .04em; }
+  .hero h1 { display: grid; justify-items: center; line-height: 1; margin: .5rem 0 1rem; }
+  .neon {
+    font: 400 clamp(3.1rem, 15vw, 6rem)/1.15 "Monoton", sans-serif; color: #FFE3F3;
+    text-shadow: 0 0 6px var(--rosa), 0 0 18px var(--rosa), 0 0 42px var(--rosa);
+    animation: parpadeo 5s linear infinite;
+  }
+  @keyframes parpadeo { 0%, 17%, 21%, 24%, 52%, 56%, 100% { opacity: 1; } 19%, 23%, 54% { opacity: .45; } }
+  .cumple { font: 600 1.3rem/1.2 var(--f-body); letter-spacing: .3em; margin-top: .5rem; }
+  .treinta {
+    font: 800 clamp(7rem, 42vw, 13rem)/.9 var(--f-display); letter-spacing: -.04em;
+    background: linear-gradient(180deg, #FFFFFF 5%, #CFCFE0 42%, #6E6A85 50%, #E9E9F3 72%, #FFFFFF 95%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 6px 26px rgba(255, 61, 165, .5));
+  }
+  .hero .cuando { font-weight: 600; }
+
+  .particulas i { width: 9px; height: 9px; border-radius: 50%; opacity: .75; background: var(--rosa); box-shadow: 0 0 12px 2px currentColor; }
+  .particulas i:nth-child(4n+1) { background: var(--violeta); color: var(--violeta); }
+  .particulas i:nth-child(4n+2) { background: var(--cian); color: var(--cian); }
+  .particulas i:nth-child(4n+3) { background: var(--oro); color: var(--oro); }
+  .particulas i:nth-child(4n) { color: var(--rosa); }
+  .rafaga i:nth-child(3n) { border-radius: 50%; width: 9px; height: 9px; }
+
+  .frase { font-size: 1.3rem; line-height: 1.5; }
+  .cuenta div { border-color: var(--rosa); box-shadow: 0 0 16px -2px rgba(255, 61, 165, .45), inset 0 0 12px -4px rgba(255, 61, 165, .6); }
+  .itinerario li::before { background: var(--cian); box-shadow: 0 0 0 4px var(--bg), 0 0 14px var(--cian); }
+  .itinerario time { color: var(--oro); font-weight: 600; }
+  .galeria figure:nth-child(odd) img { box-shadow: 0 0 24px -6px var(--rosa); }
+  .galeria figure:nth-child(even) img { box-shadow: 0 0 24px -6px var(--violeta); }
+  .btn-lleno { background: linear-gradient(90deg, var(--rosa), var(--violeta)); border: 0; }
+  .pase { border: 2px solid var(--rosa); box-shadow: 0 0 22px -4px var(--rosa); }
+  .pase [data-invitado] { display: block; font: 800 1.9rem/1.2 var(--f-display); color: var(--rosa); margin-bottom: .4rem; }
+  footer .firma { font: 400 2.6rem/1.2 "Monoton", sans-serif; color: #FFE3F3; text-shadow: 0 0 6px var(--violeta), 0 0 22px var(--violeta); }
+</style>
+</head>
+<body data-evento="el cumpleaños 30 de Andrea" data-fecha="2027-02-06T21:00:00-06:00" data-duracion="6"
+      data-lugar="Tuxpan, Veracruz" data-whatsapp="520000000000" data-pases="2" data-espera="1500">
+
+<div class="portada">
+  <button class="regalo" data-abrir aria-label="Abrir el regalo y ver la invitación">
+    <span class="caja"></span>
+    <span class="tapa"></span>
+    <span class="mono"></span>
+  </button>
+  <p class="instruccion">Tienes un regalo: tócalo para abrir tu invitación</p>
+</div>
+
+<!-- Pon aquí la canción como musica.mp3; si no existe, el botón no aparece -->
+<audio id="musica" src="musica.mp3" loop preload="metadata"></audio>
+<button class="musica" data-musica aria-label="Música" aria-pressed="false">♪</button>
+
+<div class="particulas fijas" data-particulas="14" aria-hidden="true"></div>
+
+<main>
+  <header class="hero">
+    <div class="foto-hero"><img src="https://images.unsplash.com/photo-1531971843716-2b9c25dbdece?auto=format&fit=crop&w=1200&q=75" alt="Bola disco iluminada" fetchpriority="high"></div>
+    <div class="particulas" data-particulas="22" aria-hidden="true"></div>
+    <p class="ven entra">Noche disco</p>
+    <h1 class="entra" style="--i:1"><span class="neon">Andrea</span><span class="cumple">cumple</span><span class="treinta">30</span></h1>
+    <p class="cuando entra" style="--i:2">Sábado 6 de febrero, 9:00 pm</p>
+    <span class="desliza" aria-hidden="true"></span>
+  </header>
+
+  <section>
+    <p class="frase">Tres décadas merecen una noche que nadie olvide. Ponte lo más brillante que tengas y vente a bailar conmigo.</p>
+  </section>
+
+  <section>
+    <h2>Lo que viene</h2>
+    <div class="galeria">
+      <figure><img src="https://images.unsplash.com/photo-1708601421105-a870b2538ec7?auto=format&fit=crop&w=800&q=70" alt="Bolas disco entre flores" loading="lazy"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1610670444950-0b29430891b4?auto=format&fit=crop&w=800&q=70" alt="Pastel de chocolate con velas" loading="lazy"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1495837174058-628aafc7d610?auto=format&fit=crop&w=800&q=70" alt="Amigas bailando al atardecer" loading="lazy"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1464349153735-7db50ed83c84?auto=format&fit=crop&w=800&q=70" alt="Velas de feliz cumpleaños" loading="lazy"></figure>
+      <figure><img src="https://images.unsplash.com/photo-1593958812614-2db6a598c71c?auto=format&fit=crop&w=800&q=70" alt="Pista con luces moradas" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Faltan</h2>
+    <div class="cuenta" data-cuenta>
+      <div><b data-d>00</b><span>días</span></div>
+      <div><b data-h>00</b><span>horas</span></div>
+      <div><b data-m>00</b><span>min</span></div>
+      <div><b data-s>00</b><span>seg</span></div>
+    </div>
+    <div class="botones"><a class="btn" data-calendario target="_blank" rel="noopener">Agregar a mi calendario</a></div>
+  </section>
+
+  <section>
+    <h2>Dónde</h2>
+    <div class="lugar">
+      <h3>Salón Los Cristales</h3>
+      <p>9:00 pm<br><span class="suave">Tuxpan, Veracruz</span></p>
+      <iframe class="mapa" loading="lazy" title="Mapa del salón" src="https://www.google.com/maps?q=Tuxpan%20Veracruz&output=embed"></iframe>
+      <div class="botones">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Tuxpan%20Veracruz" target="_blank" rel="noopener">Google Maps</a>
+        <a class="btn" href="https://waze.com/ul?q=Tuxpan%20Veracruz&navigate=yes" target="_blank" rel="noopener">Waze</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>La noche</h2>
+    <ol class="itinerario">
+      <li><time>9:00 pm</time><span>Llegada y fotos</span></li>
+      <li><time>10:00 pm</time><span>Cena</span></li>
+      <li><time>11:00 pm</time><span>Pastel y mañanitas</span></li>
+      <li><time>11:30 pm</time><span>Pista abierta</span></li>
+      <li><time>2:00 am</time><span>Último baile</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Vestimenta</h2>
+    <p>Noche disco: brillos, lentejuelas y plateado. Mientras más brilles, mejor.</p>
+    <div class="muestras">
+      <span style="--c:#D9D9E6" role="img" aria-label="Plateado"></span>
+      <span style="--c:#FF3DA5" role="img" aria-label="Rosa"></span>
+      <span style="--c:#8B5CF6" role="img" aria-label="Morado"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Regalos</h2>
+    <p>Que vengas ya es el regalo. Si quieres darme algo, habrá lluvia de sobres.</p>
+    <div class="dato">
+      <div><b>Transferencia</b><br><span class="suave">Banco Ejemplo, CLABE 0000 0000 0000 0000 00</span></div>
+      <button class="btn" data-copiar="000000000000000000">Copiar</button>
+    </div>
+  </section>
+
+  <section id="confirmar">
+    <h2>Confirma tu asistencia</h2>
+    <div class="pase" data-pase hidden>
+      <span data-invitado></span>
+      <p>Esta invitación es para <b data-num-pases></b>.</p>
+    </div>
+    <p class="suave">Avísame antes del 30 de enero.</p>
+    <form class="rsvp" data-rsvp>
+      <label>Nombre<input name="nombre" required autocomplete="name"></label>
+      <fieldset>
+        <legend>¿Vienes?</legend>
+        <div class="opciones">
+          <label><input type="radio" name="asiste" value="si" checked> Sí, ahí estaré</label>
+          <label><input type="radio" name="asiste" value="no"> No podré ir</label>
+        </div>
+      </fieldset>
+      <label>¿Cuántas personas vienen?<select name="asistentes"></select></label>
+      <label>Mensaje para Andrea (opcional)<textarea name="mensaje" rows="3"></textarea></label>
+      <button class="btn btn-lleno">Enviar confirmación por WhatsApp</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p class="firma">Andrea</p>
+  <p class="suave">Nos vemos en la pista.</p>
+  <p class="hecho">Hecho por <a href="https://wa.me/527831120027" target="_blank" rel="noopener">Jozet Ramírez · Servicios Tecnológicos</a></p>
+</footer>
+
+<script src="../js/invitacion.js"></script>
+</body>
+</html>
