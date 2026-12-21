@@ -20,7 +20,7 @@ Invitaciones digitales para bodas, XV años, cumpleaños y posadas. Puro HTML, C
 - Cuenta regresiva y botón para agregar a Google Calendar
 - Lugares con mapa de Google y botones para Google Maps y Waze
 - Itinerario como línea de tiempo que se dibuja al bajar
-- Código de vestimenta, regalos con botón para copiar la CLABE
+- Código de vestimenta y mesa de regalos; botón para copiar la CLABE solo si el cliente la pide
 - Pase personalizado y confirmación por WhatsApp; en Premium también se guarda en Google Sheets
 - Firma al final: "Hecho por Jozet Ramírez · Servicios Tecnológicos" con link a WhatsApp
 
@@ -40,7 +40,7 @@ Las secciones aparecen con animación al ir bajando. Si el celular tiene activad
 3. Cambia los textos, nombres, horarios y direcciones. Los colores y fuentes están al inicio, en `:root`.
 4. Cambia las fotos: guarda las del cliente en la carpeta (por ejemplo `portada.jpg`, `foto-1.jpg`) y pon ese nombre en el `src` de cada `<img>`.
 
-Las fotos de los demos son de [Unsplash](https://unsplash.com) (licencia libre) y se cargan desde su servidor. En una invitación real usa las fotos del cliente.
+Las fotos de los demos son de [Unsplash](https://unsplash.com) (licencia libre) y se cargan desde su servidor. En una invitación real usa las fotos del cliente. Revisa cada foto antes de ponerla: sin botellas ni copas, sin santos ni vírgenes, nada de Día de Muertos ni Halloween.
 
 Para quitar la firma (se cobra aparte), borra la línea `<p class="hecho">` del final.
 
@@ -70,6 +70,8 @@ Además del WhatsApp, cada confirmación se guarda en una hoja de Google que el 
 4. Copia la URL que termina en `/exec` y ponla en la invitación: `<body ... data-sheets="https://script.google.com/macros/s/.../exec">`.
 5. Comparte la hoja con el cliente como lector. Con la primera confirmación aparecen dos pestañas: "Confirmaciones" (una fila por respuesta) y "Resumen" (cuántos dijeron que sí y cuántas personas vienen).
 
+Antes de cobrar el primer Premium, haz esto una vez con una hoja de prueba: pon su URL en un demo, confirma tú con "sí" y con "no" desde el celular, y revisa que lleguen las dos filas y que el Resumen dé bien las cuentas.
+
 Si alguien confirma dos veces quedan dos filas: borra la repetida. La hoja tiene nombres de invitados, compártela solo con el cliente.
 
 ## Dónde publicarlas sin comprar un dominio por cliente
@@ -85,6 +87,7 @@ Si alguien confirma dos veces quedan dos filas: borra la repetida. La hoja tiene
 ## Antes de entregar una invitación
 
 - Cambia el número de WhatsApp de confirmaciones (los demos traen uno falso, `520000000000`).
+- La transferencia con CLABE va solo si el cliente la pide y te manda sus datos (se avisa desde la cotización). Si no, borra ese bloque de la sección de regalos: los demos traen una CLABE de ejemplo, puros ceros.
 - Para que WhatsApp muestre una foto al compartir el link, agrega en el `<head>`:
   `<meta property="og:image" content="https://tusitio.com/xv-camila/portada.jpg">` (tiene que ser link completo, no ruta relativa).
 - Las páginas llevan `noindex` para que Google no las muestre en búsquedas, pero cualquiera con el link las puede ver.
