@@ -1,6 +1,7 @@
 // Funciones comunes de las invitaciones. Se configuran con atributos data-* en <body>:
 // data-evento, data-fecha (con zona horaria), data-duracion (horas), data-lugar, data-whatsapp, data-pases,
-// data-espera (milisegundos que dura la animación de abrir; opcional).
+// data-espera (milisegundos que dura la animación de abrir; opcional),
+// data-sheets (link del Apps Script que guarda confirmaciones en Google Sheets; opcional).
 (() => {
   const $ = s => document.querySelector(s);
   const $$ = s => document.querySelectorAll(s);
@@ -98,6 +99,11 @@
         si ? `Asistencia: sí, ${f.asistentes.value} de ${pases} ${pases === 1 ? 'lugar' : 'lugares'}` : 'Asistencia: no podré ir',
         mensaje && `Mensaje: ${mensaje}`,
       ].filter(Boolean).join('\n');
+      // Plan Premium: también se guarda en la hoja de Google del cliente (apps-script/confirmaciones.gs)
+      if (d.sheets) navigator.sendBeacon(d.sheets, new URLSearchParams({
+        nombre: f.nombre.value.trim(), asistencia: si ? 'sí' : 'no', personas: si ? f.asistentes.value : 0,
+        invitado, pases, mensaje,
+      }));
       window.open(`https://wa.me/${d.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
       if (si) {
         const r = e.submitter?.getBoundingClientRect();

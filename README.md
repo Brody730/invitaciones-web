@@ -21,7 +21,7 @@ Invitaciones digitales para bodas, XV años, cumpleaños y posadas. Puro HTML, C
 - Lugares con mapa de Google y botones para Google Maps y Waze
 - Itinerario como línea de tiempo que se dibuja al bajar
 - Código de vestimenta, regalos con botón para copiar la CLABE
-- Pase personalizado y confirmación por WhatsApp
+- Pase personalizado y confirmación por WhatsApp; en Premium también se guarda en Google Sheets
 - Firma al final: "Hecho por Jozet Ramírez · Servicios Tecnológicos" con link a WhatsApp
 
 Las secciones aparecen con animación al ir bajando. Si el celular tiene activado "reducir movimiento", todo se muestra sin animaciones.
@@ -36,6 +36,7 @@ Las secciones aparecen con animación al ir bajando. Si el celular tiene activad
    - `data-lugar`: dirección para el calendario
    - `data-whatsapp`: número que recibe las confirmaciones, con 52 al inicio (ejemplo `527831234567`)
    - `data-pases`: lugares por defecto si el link no trae un número
+   - `data-sheets` (solo Premium): link de la hoja de confirmaciones, ver abajo
 3. Cambia los textos, nombres, horarios y direcciones. Los colores y fuentes están al inicio, en `:root`.
 4. Cambia las fotos: guarda las del cliente en la carpeta (por ejemplo `portada.jpg`, `foto-1.jpg`) y pon ese nombre en el `src` de cada `<img>`.
 
@@ -59,13 +60,24 @@ Para sacar todos los links de golpe, en Google Sheets o Excel pon los nombres en
 ="https://tusitio.com/xv-camila/?invitado="&ENCODEURL(A2)&"&pases="&B2
 ```
 
+## Resumen de confirmaciones en Google Sheets (plan Premium)
+
+Además del WhatsApp, cada confirmación se guarda en una hoja de Google que el cliente puede ver. Se hace una hoja por evento:
+
+1. En Google Drive crea una hoja nueva, por ejemplo "Confirmaciones XV Camila".
+2. Abre Extensiones > Apps Script, borra lo que trae, pega el contenido de `apps-script/confirmaciones.gs` y guarda.
+3. Implementar > Nueva implementación > tipo "Aplicación web". Ejecutar como: tú. Acceso: cualquier persona. Autoriza con tu cuenta (Google avisa que la app no está verificada porque es tuya: Configuración avanzada > Ir al proyecto).
+4. Copia la URL que termina en `/exec` y ponla en la invitación: `<body ... data-sheets="https://script.google.com/macros/s/.../exec">`.
+5. Comparte la hoja con el cliente como lector. Con la primera confirmación aparecen dos pestañas: "Confirmaciones" (una fila por respuesta) y "Resumen" (cuántos dijeron que sí y cuántas personas vienen).
+
+Si alguien confirma dos veces quedan dos filas: borra la repetida. La hoja tiene nombres de invitados, compártela solo con el cliente.
+
 ## Dónde publicarlas sin comprar un dominio por cliente
 
-Este repositorio es privado. Ojo: lo privado es el repositorio; una vez publicada, cualquier página web deja ver su código desde el navegador.
-
-1. **Cloudflare Pages o Netlify (gratis, recomendado).** Se conectan a este repositorio privado y lo publican. Te dan un subdominio gratis, por ejemplo `https://invitaciones-jozet.pages.dev/xv-camila/`, y cada carpeta queda como un link propio. Para un cliente nuevo agregas su carpeta y haces push.
-   Si quieres un link con el nombre del cliente (`https://xv-camila.pages.dev`), crea un proyecto aparte para ese cliente.
-2. **GitHub Pages.** Funciona igual con carpetas, pero con un repositorio privado necesita GitHub Pro (de pago). Gratis solo con repositorio público.
+1. **GitHub Pages (gratis, ya activado).** Este repositorio es público y cada carpeta queda como un link propio:
+   `https://brody730.github.io/invitaciones-web/xv-camila/`
+   Para un cliente nuevo agregas su carpeta y haces push; en un par de minutos está en línea. Al ser público, cualquiera puede ver el código en GitHub (igual que en cualquier página web desde el navegador).
+2. **Cloudflare Pages o Netlify (gratis).** Si algún día quieres el repositorio privado otra vez, estos lo publican igual y te dan un subdominio como `https://invitaciones-jozet.pages.dev/xv-camila/`.
 3. **Un solo dominio para tu negocio** (un `.com` anda por los 10–15 dólares al año), con una carpeta por cliente:
    `https://tunegocio.com/xv-camila/`
    Lo pagas una vez para todos tus clientes y lo conectas a Cloudflare Pages o Netlify. Un dominio con el nombre del cliente se cobra aparte.
@@ -79,5 +91,4 @@ Este repositorio es privado. Ojo: lo privado es el repositorio; una vez publicad
 
 ## Ideas para la siguiente versión
 
-- Guardar las confirmaciones en una hoja de Google Sheets para darle al cliente un resumen (paquete Premium)
 - QR en el pase para revisar la entrada
